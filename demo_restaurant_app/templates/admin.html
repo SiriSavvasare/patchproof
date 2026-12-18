@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Portal — Spice & Ember Bistro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-950 text-stone-100 min-h-screen p-8">
+  <div class="max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-amber-400">Staff Reservation Lookup</h1>
+        <p class="text-xs text-stone-400">Internal portal — search exact customer name to view booking.</p>
+      </div>
+      <a href="/" class="text-xs text-stone-400 hover:text-stone-200 underline">← Back to Website</a>
+    </div>
+
+    <form method="GET" action="/admin" class="flex gap-3 mb-6">
+      <input type="text" name="search" value="{{ search }}" placeholder="Enter exact guest name (e.g. Rohan Sharma)"
+             class="flex-1 px-4 py-2 rounded-lg bg-stone-900 border border-stone-700 text-sm focus:outline-none focus:border-amber-400">
+      <button type="submit"
+              class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold text-sm">
+        Search
+      </button>
+    </form>
+
+    {% if error %}
+      <div class="mb-4 p-3 rounded-lg bg-red-950/60 border border-red-800 text-red-300 text-xs font-mono">
+        Database Error: {{ error }}
+      </div>
+    {% endif %}
+
+    {% if results %}
+      <div class="overflow-x-auto bg-stone-900 border border-stone-800 rounded-xl">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-stone-800 text-stone-300 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3">ID</th>
+              <th class="px-4 py-3">Name</th>
+              <th class="px-4 py-3">Phone</th>
+              <th class="px-4 py-3">Email</th>
+              <th class="px-4 py-3">Guests</th>
+              <th class="px-4 py-3">Date</th>
+              <th class="px-4 py-3">Notes</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-800">
+            {% for row in results %}
+            <tr class="hover:bg-stone-800/50">
+              <td class="px-4 py-3 text-stone-400">{{ row[0] }}</td>
+              <td class="px-4 py-3 font-medium">{{ row[1] }}</td>
+              <td class="px-4 py-3 text-amber-300 font-mono text-xs">{{ row[2] }}</td>
+              <td class="px-4 py-3 text-stone-300">{{ row[3] }}</td>
+              <td class="px-4 py-3">{{ row[4] }}</td>
+              <td class="px-4 py-3 text-stone-400">{{ row[5] }}</td>
+              <td class="px-4 py-3 text-stone-400">{{ row[6] }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% elif search %}
+      <div class="p-6 text-center bg-stone-900 border border-stone-800 rounded-xl text-stone-400 text-sm">
+        No reservation found for "{{ search }}".
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

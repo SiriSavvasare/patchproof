@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spice & Ember Bistro — Modern Indian Kitchen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-stone-950 text-stone-100 min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="border-b border-stone-800/80 bg-stone-950/90 sticky top-0 z-10 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="/" class="text-xl font-bold tracking-wide text-amber-400">Spice & Ember</a>
+      <nav class="hidden md:flex gap-8 text-sm text-stone-300">
+        <a href="#story" class="hover:text-amber-400 transition">Our Story</a>
+        <a href="#menu" class="hover:text-amber-400 transition">Signature Dishes</a>
+        <a href="#visit" class="hover:text-amber-400 transition">Visit Us</a>
+      </nav>
+      <a href="/reserve"
+         class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-sm font-semibold transition">
+        Reserve a Table
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-6 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="inline-block px-3 py-1 mb-5 text-xs font-medium tracking-wider uppercase rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">
+        Indiranagar • Bengaluru
+      </span>
+      <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6">
+        Fire-kissed flavors, <span class="text-amber-400">modern Indian</span> soul.
+      </h1>
+      <p class="text-stone-400 text-base md:text-lg mb-8 max-w-lg leading-relaxed">
+        Wood-fired small plates, heritage coastal curries, and craft cocktails served in a warm neighborhood dining room.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href="/reserve"
+           class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold text-sm transition shadow-lg shadow-amber-500/10">
+          Reserve a Table →
+        </a>
+        <a href="#menu"
+           class="px-6 py-3 rounded-xl border border-stone-700 hover:border-stone-500 text-stone-200 font-medium text-sm transition">
+          Explore Menu
+        </a>
+      </div>
+    </div>
+
+    <div class="bg-stone-900 border border-stone-800 rounded-3xl p-8 space-y-6 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-stone-800 pb-4">
+        <span class="text-xs uppercase tracking-widest text-stone-400">Chef's Tasting Highlight</span>
+        <span class="text-xs text-amber-400 font-semibold">Open Tonight</span>
+      </div>
+      <div class="space-y-4">
+        <div class="flex justify-between">
+          <div>
+            <p class="font-semibold text-stone-100">Smoked Malabar Pepper Prawns</p>
+            <p class="text-xs text-stone-400">Curry leaf oil, charred garlic, neer dosa crisps</p>
+          </div>
+          <span class="text-amber-400 font-mono text-sm">₹690</span>
+        </div>
+        <div class="flex justify-between">
+          <div>
+            <p class="font-semibold text-stone-100">24-Hour Charcoal Dal Ember</p>
+            <p class="text-xs text-stone-400">Black urad, cultured butter, smoked chili</p>
+          </div>
+          <span class="text-amber-400 font-mono text-sm">₹480</span>
+        </div>
+        <div class="flex justify-between">
+          <div>
+            <p class="font-semibold text-stone-100">Coorg Coffee Tiramisu</p>
+            <p class="text-xs text-stone-400">Filter kaapi sponge, cardamom mascarpone</p>
+          </div>
+          <span class="text-amber-400 font-mono text-sm">₹420</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Dishes Grid -->
+  <section id="menu" class="bg-stone-900/50 border-y border-stone-800/80 py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12">
+        <h2 class="text-3xl font-bold mb-2">Signature Plates</h2>
+        <p class="text-stone-400 text-sm">Crafted fresh daily with locally sourced Karnataka produce.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-stone-900 border border-stone-800 rounded-2xl p-6">
+          <p class="text-xs text-amber-400 uppercase tracking-wider mb-2">Wood-Fired Grill</p>
+          <h3 class="text-lg font-semibold mb-2">Ghee Roast Lamb Chops</h3>
+          <p class="text-sm text-stone-400 leading-relaxed">Slow-braised lamb glazed in Kundapur spices, served with pickled shallots.</p>
+        </div>
+        <div class="bg-stone-900 border border-stone-800 rounded-2xl p-6">
+          <p class="text-xs text-amber-400 uppercase tracking-wider mb-2">Small Plates</p>
+          <h3 class="text-lg font-semibold mb-2">Jackfruit Galouti Sliders</h3>
+          <p class="text-sm text-stone-400 leading-relaxed">Melt-in-mouth smoked jackfruit patties on saffron brioche with mint emulsion.</p>
+        </div>
+        <div class="bg-stone-900 border border-stone-800 rounded-2xl p-6">
+          <p class="text-xs text-amber-400 uppercase tracking-wider mb-2">Bar Program</p>
+          <h3 class="text-lg font-semibold mb-2">Kokum Smoked Old Fashioned</h3>
+          <p class="text-sm text-stone-400 leading-relaxed">Small-batch bourbon infused with coastal kokum, jaggery, and cinnamon smoke.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story & Visit -->
+  <section id="story" class="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-start">
+    <div>
+      <h2 class="text-3xl font-bold mb-4">Our Story</h2>
+      <p class="text-stone-400 leading-relaxed text-sm md:text-base">
+        Founded in 2024 in the heart of Indiranagar, Spice & Ember brings together traditional South Indian spice blends and open-fire cooking. What started as a weekend supper club is now a 48-seat neighborhood bistro serving dinner, Sunday brunch, and private tastings.
+      </p>
+    </div>
+    <div id="visit" class="bg-stone-900 border border-stone-800 rounded-2xl p-6 space-y-3 text-sm">
+      <h3 class="text-lg font-semibold text-amber-400 mb-2">Visit Us</h3>
+      <p class="text-stone-300">12th Main Road, Indiranagar, Bengaluru 560038</p>
+      <p class="text-stone-400">Open Daily: 12:00 PM – 11:30 PM</p>
+      <p class="text-stone-400">Phone: +91 80 4123 9988</p>
+      <div class="pt-3">
+        <a href="/reserve" class="inline-block text-amber-400 hover:text-amber-300 font-semibold underline">
+          Book a table online →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-stone-800 py-6 text-center text-xs text-stone-500">
+    © 2026 Spice & Ember Bistro • Bengaluru
+  </footer>
+
+</body>
+</html>
